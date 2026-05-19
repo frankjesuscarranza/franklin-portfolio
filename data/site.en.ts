@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://example.com',
+  url: 'https://franklincarranza.com',
   meta: {
     title: 'Franklin Carranza | Full-Stack Developer',
     description:
@@ -12,7 +12,7 @@ export const site = {
       'I build web and mobile apps with React, React Native, Angular and Node.js — from design to deployment.',
     contact: 'Looking to join a team as a Full-Stack developer in Barcelona or remote.',
     avatarSrc: 'profile-photo.jpg',
-    avatarAlt: 'Franklin Carranza',
+    avatarAlt: 'Profile picture of Franklin Carranza',
   },
   about: {
     paragraphs: [
@@ -73,6 +73,20 @@ export const site = {
       tech: ['React', 'Node.js', 'Python', 'MongoDB', 'Jest', 'Jenkins', 'Redux', 'Zustand'],
     },
     {
+      period: '2022 — 2023',
+      title: 'Software Implementation & Support',
+      company: 'VOXEL',
+      summary:
+        'Deployed digital invoicing software for SMB clients and contributed directly to the product.',
+      highlights: [
+        'Deployment and configuration of digital invoicing software on SMB client servers, adapting each install to their tax and operational requirements',
+        'Product collaboration with Angular on the frontend and Node.js (v16) + Express for auxiliary services and REST endpoints',
+        'Internal modules and support dashboards connected to MongoDB for log and incident storage and querying',
+        'Technical documentation that reduced response times on recurring support incidents',
+      ],
+      tech: ['Angular', 'Node.js', 'Express', 'MongoDB'],
+    },
+    {
       period: '2021 — 2023',
       title: 'Freelance Full-Stack Developer',
       company: 'Self-employed',
@@ -85,20 +99,6 @@ export const site = {
         'Desktop applications with Electron for ERP/CRM systems',
       ],
       tech: ['Next.js', 'React Native', 'Expo', 'Tailwind CSS', 'Mapbox', 'Zustand', 'Electron'],
-    },
-    {
-      period: '2022 — 2023',
-      title: 'Software Implementation & Support',
-      company: 'VOXEL',
-      summary:
-        'Deployed digital invoicing software for SMB clients and contributed directly to the product.',
-      highlights: [
-        'Deployment and configuration of digital invoicing software on SMB client servers, adapting each install to their tax and operational requirements',
-        'Product collaboration with React on the frontend and Node.js (v16) + Express for auxiliary services and REST endpoints',
-        'Internal modules and support dashboards connected to MongoDB for log and incident storage and querying',
-        'Technical documentation that reduced response times on recurring support incidents',
-      ],
-      tech: ['React', 'Node.js', 'Express', 'MongoDB'],
     },
     {
       period: '2017 — 2019',
@@ -154,9 +154,9 @@ export const site = {
     },
   ],
   projectArchivePage: {
-    title: 'All projects',
-    description: 'Project archive: dates, roles, and technologies for each engagement.',
-    intro: 'A list of projects I have worked on, both in-house and independently.',
+    title: 'Project history',
+    description: 'Project history: dates, roles, and technologies for each engagement.',
+    intro: 'A selection of projects I have worked on, both in-house and independently.',
   },
   projectArchive: [
     { date: '2026', project: 'Personal portfolio (this site)', role: 'Frontend', techStack: 'Astro, TypeScript, Tailwind CSS' },
@@ -190,7 +190,7 @@ export const site = {
       techStack: 'Tech stack',
     },
     actions: {
-      viewArchive: 'View full project archive',
+      viewArchive: 'View project history',
       getInTouch: 'Get in touch',
       inCurrent: 'In progress',
     },

@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://example.com',
+  url: 'https://franklincarranza.com',
   meta: {
     title: 'Franklin Carranza | Desarrollador Full Stack',
     description:
@@ -12,7 +12,7 @@ export const site = {
       'Construyo aplicaciones web y móviles con React, React Native, Angular y Node.js — del diseño al despliegue.',
     contact: 'Buscando incorporarme como desarrollador Full Stack en Barcelona o en remoto.',
     avatarSrc: 'profile-photo.jpg',
-    avatarAlt: 'Franklin Carranza',
+    avatarAlt: 'Foto de perfil de Franklin Carranza',
   },
   about: {
     paragraphs: [
@@ -73,6 +73,20 @@ export const site = {
       tech: ['React', 'Node.js', 'Python', 'MongoDB', 'Jest', 'Jenkins', 'Redux', 'Zustand'],
     },
     {
+      period: '2022 — 2023',
+      title: 'Implementación de Software y Soporte',
+      company: 'VOXEL',
+      summary:
+        'Despliegue de software de facturación digital en clientes PYME y colaboración directa en el desarrollo del producto.',
+      highlights: [
+        'Despliegue y configuración de software de facturación digital en servidores de clientes PYME, adaptando cada instalación a sus requisitos fiscales y operativos',
+        'Colaboración en el producto con Angular en el frontend y Node.js (v16) con Express para servicios auxiliares y endpoints REST',
+        'Módulos internos y dashboards de soporte conectados a MongoDB para almacenamiento y consulta de logs e incidencias',
+        'Documentación técnica que redujo los tiempos de soporte en incidencias recurrentes',
+      ],
+      tech: ['Angular', 'Node.js', 'Express', 'MongoDB'],
+    },
+    {
       period: '2021 — 2023',
       title: 'Desarrollador Full Stack Freelance',
       company: 'Autónomo',
@@ -85,20 +99,6 @@ export const site = {
         'Desarrollo de aplicaciones de escritorio con Electron para sistemas ERP/CRM',
       ],
       tech: ['Next.js', 'React Native', 'Expo', 'Tailwind CSS', 'Mapbox', 'Zustand', 'Electron'],
-    },
-    {
-      period: '2022 — 2023',
-      title: 'Implementación de Software y Soporte',
-      company: 'VOXEL',
-      summary:
-        'Despliegue de software de facturación digital en clientes PYME y colaboración directa en el desarrollo del producto.',
-      highlights: [
-        'Despliegue y configuración de software de facturación digital en servidores de clientes PYME, adaptando cada instalación a sus requisitos fiscales y operativos',
-        'Colaboración en el producto con React en el frontend y Node.js (v16) con Express para servicios auxiliares y endpoints REST',
-        'Módulos internos y dashboards de soporte conectados a MongoDB para almacenamiento y consulta de logs e incidencias',
-        'Documentación técnica que redujo los tiempos de soporte en incidencias recurrentes',
-      ],
-      tech: ['React', 'Node.js', 'Express', 'MongoDB'],
     },
     {
       period: '2017 — 2019',
@@ -154,9 +154,9 @@ export const site = {
     },
   ],
   projectArchivePage: {
-    title: 'Todos los proyectos',
-    description: 'Archivo de proyectos: fechas, roles y tecnologías de cada encargo.',
-    intro: 'Listado de proyectos en los que he trabajado, tanto en empresa como de forma autónoma.',
+    title: 'Historial de proyectos',
+    description: 'Historial de proyectos: fechas, roles y tecnologías de cada encargo.',
+    intro: 'Algunos de los proyectos en los que he trabajado, tanto en empresa como de forma autónoma.',
   },
   projectArchive: [
     { date: '2026', project: 'Portfolio personal (este sitio)', role: 'Frontend', techStack: 'Astro, TypeScript, Tailwind CSS' },
@@ -190,7 +190,7 @@ export const site = {
       techStack: 'Tecnologías',
     },
     actions: {
-      viewArchive: 'Ver archivo completo',
+      viewArchive: 'Ver historial de proyectos',
       getInTouch: 'Contacto',
       inCurrent: 'En curso',
     },
