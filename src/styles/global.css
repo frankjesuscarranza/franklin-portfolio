@@ -84,7 +84,7 @@
   }
 
   .panel-card {
-    @apply rounded-xl p-6 transition duration-200;
+    @apply rounded-xl p-4 transition duration-200 sm:p-6;
     background-color: color-mix(in srgb, var(--color-maintext) 4%, var(--color-background));
     border: 1px solid color-mix(in srgb, var(--color-maintext) 8%, transparent);
   }

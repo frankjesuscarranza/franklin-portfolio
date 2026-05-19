@@ -23,15 +23,42 @@ const homeHref = getRelativeLocaleUrl(Astro.currentLocale ?? 'es', '/');
     </a>
   </p>
 
-  <h1 class="mb-8 text-4xl font-bold tracking-tight text-maintext sm:text-4xl">{site.projectArchivePage.title}</h1>
+  <h1 class="mb-8 text-3xl font-bold tracking-tight text-maintext sm:text-4xl">{site.projectArchivePage.title}</h1>
 
   <p class="mb-10 max-w-prose body-copy">
     {site.projectArchivePage.intro}
   </p>
 
-  <div class="overflow-hidden">
+  <!-- Mobile: cards -->
+  <ul class="space-y-4 md:hidden">
+    {site.projectArchive.map((row) => (
+      <li class="panel-card space-y-3">
+        <div class="flex items-baseline justify-between gap-3">
+          <span class="font-mono text-sm text-accent">{row.date}</span>
+          <span class="text-xs uppercase tracking-wider text-textrain">{row.role}</span>
+        </div>
+        <p class="text-base font-semibold text-maintext">{row.project}</p>
+        <div class="flex flex-wrap gap-1.5">
+          {row.techStack.split(',').map((t) => {
+            const tech = t.trim();
+            return (
+              <span
+                class="tech-pill rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
+                style={techStyle(tech)}
+              >
+                {tech}
+              </span>
+            );
+          })}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Desktop: table -->
+  <div class="hidden md:block">
     <div class="overflow-x-auto">
-      <table class="w-full table-fixed border-spacing-0 text-left text-sm">
+      <table class="w-full border-spacing-0 text-left text-sm">
         <thead class="text-slate">
           <tr>
             <th scope="col" class="whitespace-nowrap px-4 py-4 text-xs font-medium uppercase tracking-[0.25em]">
@@ -49,30 +76,28 @@ const homeHref = getRelativeLocaleUrl(Astro.currentLocale ?? 'es', '/');
           </tr>
         </thead>
         <tbody>
-          {
-            site.projectArchive.map((row) => (
-              <tr>
-                <td class="whitespace-nowrap px-4 py-4 align-top font-mono text-slate">{row.date}</td>
-                <td class="px-4 py-4 align-top text-slate">{row.project}</td>
-                <td class="px-4 py-4 align-top text-slate">{row.role}</td>
-                <td class="px-4 py-4 align-top">
-                  <div class="flex flex-wrap gap-1.5">
-                    {row.techStack.split(',').map((t) => {
-                      const tech = t.trim();
-                      return (
-                        <span
-                          class="tech-pill rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
-                          style={techStyle(tech)}
-                        >
-                          {tech}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </td>
-              </tr>
-            ))
-          }
+          {site.projectArchive.map((row) => (
+            <tr>
+              <td class="whitespace-nowrap px-4 py-4 align-top font-mono text-slate">{row.date}</td>
+              <td class="px-4 py-4 align-top text-slate">{row.project}</td>
+              <td class="whitespace-nowrap px-4 py-4 align-top text-slate">{row.role}</td>
+              <td class="px-4 py-4 align-top">
+                <div class="flex flex-wrap gap-1.5">
+                  {row.techStack.split(',').map((t) => {
+                    const tech = t.trim();
+                    return (
+                      <span
+                        class="tech-pill rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
+                        style={techStyle(tech)}
+                      >
+                        {tech}
+                      </span>
+                    );
+                  })}
+                </div>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

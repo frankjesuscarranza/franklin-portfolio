@@ -59,15 +59,13 @@ const defaultTheme = SITE_CONFIG.defaultTheme;
       <SideNav />
       <main
         id="main"
-        class="relative flex min-w-0 flex-1 flex-col px-4 pb-16 pt-12 sm:px-6 md:px-8 lg:py-15 lg:pl-4 lg:pr-0"
+        class="relative flex min-w-0 flex-1 flex-col px-4 pb-16 pt-6 sm:px-6 sm:pt-10 md:px-8 lg:py-15 lg:pl-4 lg:pr-0"
       >
-        <div class="mb-4 flex items-center justify-between gap-4 lg:absolute lg:right-8 lg:top-8 lg:z-10 lg:mb-0 lg:justify-end xl:right-12">
-          <MobileHeader />
-          <div class="flex items-center gap-1">
-            <LangToggle />
-            <ThemeToggle />
-          </div>
+        <div class="mb-6 flex items-center justify-end gap-1 lg:absolute lg:right-8 lg:top-8 lg:z-10 lg:mb-0 xl:right-12">
+          <LangToggle />
+          <ThemeToggle />
         </div>
+        <MobileHeader />
         <slot />
       </main>
     </div>
