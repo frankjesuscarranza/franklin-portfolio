@@ -1,52 +1,52 @@
 # Portfolio — Franklin Carranza
 
-Mi portfolio personal: experiencia, proyectos y stack como desarrollador Full Stack.
+Personal portfolio: experience, projects and stack as a Full-Stack Developer.
 
-Disponible en español (idioma por defecto) y en inglés (`/en/`).
+Available in Spanish (default) and English (`/en/`).
 
 ## Stack
 
-- [Astro](https://astro.build) (modo estático)
+- [Astro](https://astro.build) (static mode)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - TypeScript
-- Tipografías: Geist, Geist Mono
+- Typography: Geist, Geist Mono
 
-## Desarrollo local
+## Local development
 
-Requiere Node.js 22.12.0 o superior.
+Requires Node.js 22.12.0 or higher.
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
 ```
 
-## Comandos
+## Commands
 
-| Comando            | Acción                                        |
-| ------------------ | --------------------------------------------- |
-| `npm run dev`      | Servidor de desarrollo                        |
-| `npm run build`    | Build estático en `dist/`                     |
-| `npm run preview`  | Previsualiza el build localmente              |
-| `npm run check`    | Type-check con Astro                          |
-| `npm run lint`     | ESLint sobre `src/` y `data/`                 |
+| Command            | Action                                       |
+| ------------------ | -------------------------------------------- |
+| `npm run dev`      | Local dev server                             |
+| `npm run build`    | Static build to `dist/`                      |
+| `npm run preview`  | Preview the build locally                    |
+| `npm run check`    | Astro type-check                             |
+| `npm run lint`     | Run ESLint on `src/` and `data/`             |
 
-## Estructura
+## Structure
 
 ```
 data/
-  site.es.ts        Contenido en español
-  site.en.ts        Contenido en inglés
-  site.ts           Dispatcher según locale activo
-public/             Imágenes y favicon
+  site.es.ts        Spanish content
+  site.en.ts        English content
+  site.ts           Dispatcher based on the active locale
+public/             Images and favicon
 src/
-  components/       Componentes Astro
-  layouts/          Layouts de página
-  pages/            Rutas (es por defecto, en/ para inglés)
-  styles/global.css Tema oscuro/claro y utilidades
-  lib/tech-colors.ts Colores de marca para los pills de tecnologías
+  components/       Astro components
+  layouts/          Page layouts
+  pages/            Routes (es by default, en/ for English)
+  styles/global.css Dark/light theme and utilities
+  lib/tech-colors.ts Brand colors for the tech pills
 ```
 
-## Contacto
+## Contact
 
 - Email: fjcarranzaintriago@gmail.com
 - GitHub: [@frankjesuscarranza](https://github.com/frankjesuscarranza)
