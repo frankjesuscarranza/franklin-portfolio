@@ -9,7 +9,7 @@ Disponible en español (idioma por defecto) y en inglés (`/en/`).
 - [Astro](https://astro.build) (modo estático)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - TypeScript
-- Tipografías: Inter, Space Grotesk, JetBrains Mono
+- Tipografías: Geist, Geist Mono
 
 ## Desarrollo local
 
