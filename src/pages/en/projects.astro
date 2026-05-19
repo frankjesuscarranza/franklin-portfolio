@@ -1,0 +1,80 @@
+---
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { getSite } from '@data/site';
+import { Icon } from 'astro-icon/components';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { techStyle } from '../../lib/tech-colors';
+
+const site = getSite(Astro.currentLocale);
+const title = `${site.projectArchivePage.title} | ${site.hero.name}`;
+const description = site.projectArchivePage.description;
+const homeHref = getRelativeLocaleUrl(Astro.currentLocale ?? 'es', '/');
+---
+
+<ArchiveLayout title={title} description={description}>
+  <p class="mb-8">
+    <a
+      href={homeHref}
+      class="group flex items-center gap-2 text-sm text-accent transition hover:text-slate-light"
+      data-astro-prefetch
+    >
+      <Icon name="ph:arrow-left" class="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+      {site.hero.name}
+    </a>
+  </p>
+
+  <h1 class="mb-8 text-4xl font-bold tracking-tight text-maintext sm:text-4xl">{site.projectArchivePage.title}</h1>
+
+  <p class="mb-10 max-w-prose body-copy">
+    {site.projectArchivePage.intro}
+  </p>
+
+  <div class="overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full table-fixed border-spacing-0 text-left text-sm">
+        <thead class="text-slate">
+          <tr>
+            <th scope="col" class="whitespace-nowrap px-4 py-4 text-xs font-medium uppercase tracking-[0.25em]">
+              {site.ui.archive.year}
+            </th>
+            <th scope="col" class="px-4 py-4 text-xs font-medium uppercase tracking-[0.25em]">
+              {site.ui.archive.project}
+            </th>
+            <th scope="col" class="px-4 py-4 text-xs font-medium uppercase tracking-[0.25em]">
+              {site.ui.archive.role}
+            </th>
+            <th scope="col" class="px-4 py-4 text-xs font-medium uppercase tracking-[0.25em]">
+              {site.ui.archive.techStack}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            site.projectArchive.map((row) => (
+              <tr>
+                <td class="whitespace-nowrap px-4 py-4 align-top font-mono text-slate">{row.date}</td>
+                <td class="px-4 py-4 align-top text-slate">{row.project}</td>
+                <td class="px-4 py-4 align-top text-slate">{row.role}</td>
+                <td class="px-4 py-4 align-top">
+                  <div class="flex flex-wrap gap-1.5">
+                    {row.techStack.split(',').map((t) => {
+                      const tech = t.trim();
+                      return (
+                        <span
+                          class="tech-pill rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em]"
+                          style={techStyle(tech)}
+                        >
+                          {tech}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ArchiveLayout>

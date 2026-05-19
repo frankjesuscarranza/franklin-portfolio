@@ -1,6 +1,8 @@
 ---
-import { site } from '@data/site';
+import { getSite } from '@data/site';
 import { Icon } from 'astro-icon/components';
+
+const site = getSite(Astro.currentLocale);
 ---
 
 <div class="flex items-center gap-1">

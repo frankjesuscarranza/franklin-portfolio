@@ -1,28 +1,65 @@
 ---
-import { site } from '../../data/site';
+import { getSite } from '../../data/site';
+import { techStyle } from '../lib/tech-colors';
+
+const site = getSite(Astro.currentLocale);
+const CURRENT_TOKENS = ['hoy', 'actualidad', 'now', 'present', 'presente'];
+
+const parsePeriod = (period: string) => {
+  const parts = period.split(/\s*[—–-]\s*/);
+  const start = parts[0]?.trim() ?? period;
+  const end = parts[1]?.trim();
+  const isCurrent = end ? CURRENT_TOKENS.includes(end.toLowerCase()) : false;
+  return { start, end, isCurrent };
+};
 ---
 
 <section id="experiences" class="mb-24 scroll-mt-24 lg:mb-32 lg:scroll-mt-8" aria-labelledby="experience-heading">
-  <h2 id="experience-heading" class="section-heading">Experiences</h2>
+  <h2 id="experience-heading" class="section-heading">{site.ui.sections.experiences}</h2>
   <div class="space-y-4">
     {
-      site.experiences.map((item) => (
-        <article class="scroll-stat panel-card group grid gap-4 md:grid-cols-[9rem_1fr] md:gap-6">
-          <p class="pt-1 font-mono text-xs uppercase tracking-wider text-slate">{item.period}</p>
-          <div class="space-y-3">
-            <h3 class="text-base font-semibold text-slate uppercase">
-              {item.title} · {item.company}
-            </h3>
-            <p class="body-copy">{item.summary}</p>
-            <ul class="list-disc space-y-1 pl-5 text-sm text-slate">
-              {item.highlights.map((point) => <li>{point}</li>)}
-            </ul>
-            <ul class="flex flex-wrap gap-3 pt-1">
-              {item.tech.map((tech) => <li class="font-mono text-xs text-accent">{tech}</li>)}
-            </ul>
-          </div>
-        </article>
-      ))
+      site.experiences.map((item) => {
+        const { start, end, isCurrent } = parsePeriod(item.period);
+        return (
+          <article class="scroll-stat panel-card group grid gap-4 md:grid-cols-[7rem_1fr] md:gap-6">
+            <div class="period-block pt-1 font-mono uppercase tracking-wider">
+              <div class="flex items-center gap-2">
+                <span class="text-base font-semibold text-maintext">{start}</span>
+                {isCurrent && (
+                  <span class="relative inline-flex h-2 w-2" aria-label={site.ui.actions.inCurrent}>
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
+                )}
+              </div>
+              {end && (
+                <div class="mt-1 text-[0.7rem] text-textrain">
+                  <span aria-hidden="true">— </span>{end}
+                </div>
+              )}
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-base font-semibold text-slate uppercase">
+                {item.title} · {item.company}
+              </h3>
+              <p class="body-copy">{item.summary}</p>
+              <ul class="list-disc space-y-1 pl-5 text-sm text-slate">
+                {item.highlights.map((point) => <li>{point}</li>)}
+              </ul>
+              <ul class="flex flex-wrap gap-2 pt-1">
+                {item.tech.map((tech) => (
+                  <li
+                    class="tech-pill rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]"
+                    style={techStyle(tech)}
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })
     }
   </div>
 </section>

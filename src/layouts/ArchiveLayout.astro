@@ -1,34 +1,34 @@
 ---
 import '../styles/global.css';
-import { site } from '@data/site';
+import { getSite } from '@data/site';
 import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG } from '../config.ts';
 import ContactCta from '../components/ContactCta.astro';
 import Footer from '../components/Footer.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import LangToggle from '../components/LangToggle.astro';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
+const locale = Astro.currentLocale ?? 'es';
+const site = getSite(locale);
+
 const { title = site.meta.title, description = site.meta.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 
-const baseTheme = SITE_CONFIG.baseTheme;
-const defaultTheme = `${baseTheme}-dark`; 
+const defaultTheme = SITE_CONFIG.defaultTheme;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-
-    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/spacegrotesk/v15/V8mQoQDjQSkFtoMM3T6r8E7mF71Q.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbI2oqRg1oM3QBjjcaDkOr4fQ.woff2" as="font" type="font/woff2" crossorigin>
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -41,28 +41,22 @@ const defaultTheme = `${baseTheme}-dark`;
     <ClientRouter />
 
     <!-- THEME INITIALIZATION SCRIPT -->
-    <script is:inline define:vars={{ baseTheme, defaultTheme }}>
+    <script is:inline define:vars={{ defaultTheme }}>
       function applyTheme() {
-        const savedTheme = localStorage.getItem('theme');
-
-        if (savedTheme && savedTheme.startsWith(baseTheme)) {
-          document.documentElement.setAttribute('data-theme', savedTheme);
-        } else {
-          document.documentElement.setAttribute('data-theme', defaultTheme);
-          localStorage.setItem('theme', defaultTheme);
-        }
+        const saved = localStorage.getItem('theme');
+        const theme = saved === 'dark' || saved === 'light' ? saved : defaultTheme;
+        document.documentElement.setAttribute('data-theme', theme);
       }
 
-      // Apply theme on initial load
       applyTheme();
-
-      // Re-apply theme after navigation (for view transitions)
       document.addEventListener('astro:page-load', applyTheme);
     </script>
   </head>
   <body class="min-h-screen bg-background text-maintext antialiased selection:bg-accent/30 selection:text-background">
     <div class="mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-16 pt-12 sm:px-6 md:px-8 xl:max-w-7xl">
-      <div class="mb-6 flex justify-end">
+      <div class="mb-6 flex items-center justify-end gap-1">
+        <LangToggle />
+        <ThemeToggle />
       </div>
       <main id="main" class="flex flex-1 flex-col">
         <slot />

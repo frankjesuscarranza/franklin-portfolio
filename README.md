@@ -1,80 +1,53 @@
-# Projects Portfolio Template
+# Portfolio — Franklin Carranza
 
-A responsive Astro starter portfolio template designed to be easy to customize as a reusable template.
+Mi portfolio personal: experiencia, proyectos y stack como desarrollador Full Stack.
 
-![Astro](https://img.shields.io/badge/Astro-6.x-FF5D01?logo=astro&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?logo=tailwindcss&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+Disponible en español (idioma por defecto) y en inglés (`/en/`).
 
-## ✨ Features
-- **Centralized Data:** All content in `/data/` for easy customization
-- **Built-in Themes**: Choose a costum theme color palettes from a single config file.
-- **Fully Responsive:** Optimized for mobile, tablet, and desktop.
-- **Performance:** Optimized for perfect Lighthouse scores.
-- **SEO Ready:** Open Graph and semantic HTML
-- **Fast** — Static-first architecture
+## Stack
 
-## 🚀 Getting Started
-Make sure you have **Node.js** v22.12.0 or higher installed on your machine.
+- [Astro](https://astro.build) (modo estático)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- TypeScript
+- Tipografías: Inter, Space Grotesk, JetBrains Mono
 
-1. Click **Use this template** on this repository.
-2. Choose **Create a new repository**.
-3. Clone your new repository: `git clone <your-repo-url>`
-4. Navigate to your repo: `cd <your-repo-name>`
-5. Install dependencies: `npm install`
-6. Start development server: `npm run dev`
-7. Update your content in `/data`
-8. Deploy on your preferred platform
+## Desarrollo local
 
-### Replace Content
+Requiere Node.js 22.12.0 o superior.
 
-Edit **`data/site.ts`** to update:
-
-- Hero section texts
-- About section texts
-- experience cards content 
-- Archive projects page content
-- Contact links
-
-### Replace Images
-
-Replace the sample images in **`/public`** with your own:
-
-- Featured projects cards images
-- Favicon/logo
-
-### 🎨 Theme Switching
-This template comes with multiple built-in color palettes. To change the theme of your portfolio, 
-open `src/config.ts` and update the `baseTheme` variable to one of the available options:
-`'default', 'strategic', 'innovator', 'executive'`
-
-## 📁 Project Structure
-```
-├── public/              # Static assets
-├── data/                # jsON files for project data
-├── src/
-│   ├── components/      # Reusable Astro components
-│   ├── layouts/         # Layout templates with Meta tags
-│   ├── pages/           # Site routes (index.astro)
-│   └── styles/          # global css styles
-│   └── config.ts        # Global site configuration
-├── astro.config.mjs     # Astro configuration
-└── tsconfig.json        # Typescript configuration
+```bash
+npm install
+npm run dev      # http://localhost:4321
 ```
 
-## 🛠 Commands 
+## Comandos
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Comando            | Acción                                        |
+| ------------------ | --------------------------------------------- |
+| `npm run dev`      | Servidor de desarrollo                        |
+| `npm run build`    | Build estático en `dist/`                     |
+| `npm run preview`  | Previsualiza el build localmente              |
+| `npm run check`    | Type-check con Astro                          |
+| `npm run lint`     | ESLint sobre `src/` y `data/`                 |
 
-## 🤝 Contributions
-Please read the [Contributing Guide](CONTRIBUTING.md) before opening a PR.
+## Estructura
 
-## 📝 License
-This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute this template.
+```
+data/
+  site.es.ts        Contenido en español
+  site.en.ts        Contenido en inglés
+  site.ts           Dispatcher según locale activo
+public/             Imágenes y favicon
+src/
+  components/       Componentes Astro
+  layouts/          Layouts de página
+  pages/            Rutas (es por defecto, en/ para inglés)
+  styles/global.css Tema oscuro/claro y utilidades
+  lib/tech-colors.ts Colores de marca para los pills de tecnologías
+```
+
+## Contacto
+
+- Email: fjcarranzaintriago@gmail.com
+- GitHub: [@frankjesuscarranza](https://github.com/frankjesuscarranza)
+- LinkedIn: [franklin-carranza](https://www.linkedin.com/in/franklin-carranza)

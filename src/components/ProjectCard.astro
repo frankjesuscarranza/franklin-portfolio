@@ -1,5 +1,6 @@
 ---
 import type { FeaturedProject } from '../../data/site';
+import { getSite } from '../../data/site';
 
 interface Props {
   project: FeaturedProject;
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { project, imageSrc: imageOverride } = Astro.props;
+const site = getSite(Astro.currentLocale);
 
 const techCategories = project.techCategories;
 const imageSrc = imageOverride ?? (project.image ? (project.image.startsWith('/') ? project.image : `/${project.image}`) : undefined);
@@ -37,24 +39,24 @@ const imageSrc = imageOverride ?? (project.image ? (project.image.startsWith('/'
 
     {project.solution && (
       <div>
-        <dt class="text-xs uppercase tracking-wider text-accent">Solution</dt>
+        <dt class="text-xs uppercase tracking-wider text-accent">{site.ui.projectCard.solution}</dt>
         <dd class="mt-1.5 text-slate">{project.solution}</dd>
       </div>
     )}
     {project.impact && (
       <div>
-        <dt class="text-xs uppercase tracking-wider text-accent">Impact</dt>
+        <dt class="text-xs uppercase tracking-wider text-accent">{site.ui.projectCard.impact}</dt>
         <dd class="mt-1.5 text-slate">{project.impact}</dd>
       </div>
     )}
   </div>
 
   <div>
-    <dt class="mb-3 text-xs uppercase tracking-wider text-accent">Technologies / Tools</dt>
+    <dt class="mb-3 text-xs uppercase tracking-wider text-accent">{site.ui.projectCard.technologies}</dt>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {techCategories.map((techCat) => (
         <div>
-          <h4 class="mb-2 text-xs uppercase tracking-wider text-slate-lightest">
+          <h4 class="mb-2 text-xs uppercase tracking-wider text-subtext">
             {techCat.category}
           </h4>
           <ul class="space-y-1">

@@ -1,5 +1,8 @@
 ---
-import { site } from '@data/site';
+import { getSite } from '@data/site';
+import { techStyle } from '../lib/tech-colors';
+
+const site = getSite(Astro.currentLocale);
 
 type AboutParagraph =
   | string
@@ -20,7 +23,7 @@ const paragraphs = site.about.paragraphs as readonly AboutParagraph[];
   class="mb-24 scroll-mt-24 lg:mb-32 lg:scroll-mt-8"
   aria-labelledby="about-heading"
 >
-  <h2 id="about-heading" class="section-heading">About</h2>
+  <h2 id="about-heading" class="section-heading">{site.ui.sections.about}</h2>
   <div class="reveal-content mt-8 grid items-start gap-10">
     <div class="space-y-8 body-copy">
       {paragraphs.map((p) =>
@@ -40,8 +43,10 @@ const paragraphs = site.about.paragraphs as readonly AboutParagraph[];
               </p>
             )}
             {p.heading && (
-              <div class="space-y-2">
-                <p class="font-semibold text-white-soft">{p.heading}</p>
+              <div class="space-y-3 pt-2">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                  {p.heading}
+                </p>
 
                 {p.bullets && (
                   <ul class="list-disc space-y-1 pl-5">
@@ -54,7 +59,10 @@ const paragraphs = site.about.paragraphs as readonly AboutParagraph[];
                 {p.techItems && (
                   <div class="mt-3 flex flex-wrap gap-2">
                     {p.techItems.map((tech) => (
-                      <span class="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                      <span
+                        class="tech-pill rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]"
+                        style={techStyle(tech)}
+                      >
                         {tech}
                       </span>
                     ))}

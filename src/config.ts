@@ -1,5 +1,4 @@
 export const SITE_CONFIG = {
-  // ----- THEME VARIABLE -----
-  // CHANGE THIS TO ONE OF THE OPTIONS: 'default', 'strategic', 'innovator', 'midnight'
-  baseTheme: 'default',
+  // 'dark' | 'light' — theme applied on first visit (before any user toggle)
+  defaultTheme: 'dark',
 };

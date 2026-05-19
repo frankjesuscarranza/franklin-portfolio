@@ -1,10 +1,13 @@
 ---
+import { getSite } from '@data/site';
+
+const site = getSite(Astro.currentLocale);
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-auto bg-background">
   <p class="text-sm text-footer-muted">
-    Built with{' '}
+    {site.ui.footer.builtWith}{' '}
     <a
       href="https://astro.build"
       target="_blank"

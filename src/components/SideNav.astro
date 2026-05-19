@@ -1,6 +1,13 @@
 ---
-import { navLinks } from '@data/nav';
+import { getSite } from '@data/site';
 import SiteIntro from './SiteIntro.astro';
+
+const site = getSite(Astro.currentLocale);
+const navLinks = [
+  { href: '#about', label: site.ui.nav.about },
+  { href: '#experiences', label: site.ui.nav.experiences },
+  { href: '#featured-projects', label: site.ui.nav.projects },
+];
 ---
 
 <aside class="relative hidden shrink-0 lg:block lg:w-[42%]">

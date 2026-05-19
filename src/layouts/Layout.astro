@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
-import { site } from '@data/site';
+import { getSite } from '@data/site';
 import SideNav from '../components/SideNav.astro';
 import MobileHeader from '../components/MobileHeader.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import LangToggle from '../components/LangToggle.astro';
 import { ClientRouter } from 'astro:transitions';
 import { SITE_CONFIG } from '../config.ts';
 
@@ -11,24 +13,22 @@ interface Props {
   description?: string;
 }
 
+const locale = Astro.currentLocale ?? 'es';
+const site = getSite(locale);
+
 const { title = site.meta.title, description = site.meta.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 
-const baseTheme = SITE_CONFIG.baseTheme;
-const defaultTheme = `${baseTheme}-dark`;
+const defaultTheme = SITE_CONFIG.defaultTheme;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    
-    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/spacegrotesk/v15/V8mQoQDjQSkFtoMM3T6r8E7mF71Q.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbI2oqRg1oM3QBjjcaDkOr4fQ.woff2" as="font" type="font/woff2" crossorigin>
     
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -41,22 +41,14 @@ const defaultTheme = `${baseTheme}-dark`;
     <ClientRouter />
 
     <!-- THEME INITIALIZATION SCRIPT -->
-    <script is:inline define:vars={{ baseTheme, defaultTheme }}>
+    <script is:inline define:vars={{ defaultTheme }}>
       function applyTheme() {
-        const savedTheme = localStorage.getItem('theme');
-
-        if (savedTheme && savedTheme.startsWith(baseTheme)) {
-          document.documentElement.setAttribute('data-theme', savedTheme);
-        } else {
-          document.documentElement.setAttribute('data-theme', defaultTheme);
-          localStorage.setItem('theme', defaultTheme);
-        }
+        const saved = localStorage.getItem('theme');
+        const theme = saved === 'dark' || saved === 'light' ? saved : defaultTheme;
+        document.documentElement.setAttribute('data-theme', theme);
       }
 
-      // Apply theme on initial load
       applyTheme();
-
-      // Re-apply theme after navigation (for view transitions)
       document.addEventListener('astro:page-load', applyTheme);
     </script>
   </head>
@@ -69,8 +61,12 @@ const defaultTheme = `${baseTheme}-dark`;
         id="main"
         class="relative flex min-w-0 flex-1 flex-col px-4 pb-16 pt-12 sm:px-6 md:px-8 lg:py-15 lg:pl-4 lg:pr-0"
       >
-        <div class="mb-4 flex justify-end lg:absolute lg:right-8 lg:top-8 lg:z-10 xl:right-12">
+        <div class="mb-4 flex items-center justify-between gap-4 lg:absolute lg:right-8 lg:top-8 lg:z-10 lg:mb-0 lg:justify-end xl:right-12">
           <MobileHeader />
+          <div class="flex items-center gap-1">
+            <LangToggle />
+            <ThemeToggle />
+          </div>
         </div>
         <slot />
       </main>
@@ -94,33 +90,41 @@ const defaultTheme = `${baseTheme}-dark`;
           });
         };
 
-        const observer = new IntersectionObserver(
-          () => {
-            const scrolledToBottom =
-              window.innerHeight + window.scrollY >= document.body.scrollHeight - 10;
+        const compute = () => {
+          const scrolledToBottom =
+            window.innerHeight + window.scrollY >= document.body.scrollHeight - 10;
 
-            if (scrolledToBottom) {
-              setActive(sections[sections.length - 1].id);
-              return;
-            }
+          if (scrolledToBottom) {
+            setActive(sections[sections.length - 1].id);
+            return;
+          }
 
-            if (window.scrollY < 50) {
-              setActive(sections[0].id);
-              return;
-            }
+          if (window.scrollY < 50) {
+            setActive(sections[0].id);
+            return;
+          }
 
-            const active = [...sections]
-              .reverse()
-              .find((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.15);
+          const threshold = window.innerHeight * 0.3;
+          const active = [...sections]
+            .reverse()
+            .find((s) => s.getBoundingClientRect().top <= threshold);
 
-            if (active) setActive(active.id);
-            else setActive(sections[0].id);
-          },
-          { rootMargin: '0px', threshold: 0 }
-        );
+          setActive(active ? active.id : sections[0].id);
+        };
 
-        sections.forEach((section) => observer.observe(section));
-        setActive(sections[0].id);
+        let ticking = false;
+        const onScroll = () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            compute();
+            ticking = false;
+          });
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        compute();
       })();
     </script>
   </body>

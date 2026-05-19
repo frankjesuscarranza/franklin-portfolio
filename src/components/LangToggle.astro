@@ -1,0 +1,18 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const currentLocale = (Astro.currentLocale ?? 'es') as 'es' | 'en';
+const otherLocale: 'es' | 'en' = currentLocale === 'es' ? 'en' : 'es';
+
+const pathWithoutLocale = Astro.url.pathname.replace(/^\/(en|es)(\/|$)/, '/');
+const otherHref = getRelativeLocaleUrl(otherLocale, pathWithoutLocale);
+const label = otherLocale.toUpperCase();
+---
+
+<a
+  href={otherHref}
+  aria-label={`Switch to ${otherLocale === 'es' ? 'Spanish' : 'English'}`}
+  class="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-md px-2 text-xs font-semibold uppercase tracking-widest text-slate transition-colors duration-200 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+>
+  {label}
+</a>
