@@ -94,8 +94,6 @@ export const site = {
         'Proyectos completos para clientes reales: gestión integral desde el diseño hasta el despliegue y la comunicación con cliente.',
       highlights: [
         'CM Oposiciones — Plataforma web de preparación de exámenes para Policía Nacional con Next.js y Tailwind CSS',
-        'NiteUp — App móvil de ocio nocturno con React Native/Expo, Mapbox (geolocalización y mapas interactivos), Zustand y NativeWind v5',
-        'Internacionalización de NiteUp en 3 idiomas (ES/CA/EN) y builds diferenciadas (dev/preview/producción) con paquetes separados',
         'Desarrollo de aplicaciones de escritorio con Electron para sistemas ERP/CRM',
       ],
       tech: ['Next.js', 'React Native', 'Expo', 'Tailwind CSS', 'Mapbox', 'Zustand', 'Electron'],
@@ -160,7 +158,6 @@ export const site = {
   },
   projectArchive: [
     { date: '2026', project: 'Portfolio personal (este sitio)', role: 'Frontend', techStack: 'Astro, TypeScript, Tailwind CSS' },
-    { date: '2025', project: 'NiteUp — App móvil de ocio nocturno', role: 'Full-stack móvil', techStack: 'React Native, Expo, Mapbox, Zustand, NativeWind' },
     { date: '2024', project: 'CM Oposiciones — Plataforma de exámenes', role: 'Full-stack', techStack: 'Next.js, Tailwind CSS' },
     { date: '2024', project: 'Apps de escritorio ERP/CRM', role: 'Frontend', techStack: 'Electron, React' },
     { date: '2024', project: 'Web scraping y automatización de informes', role: 'Backend', techStack: 'Node.js, Python, MongoDB' },
