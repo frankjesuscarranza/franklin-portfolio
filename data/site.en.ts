@@ -94,8 +94,6 @@ export const site = {
         'End-to-end projects for real clients: design, development, deployment and direct client communication.',
       highlights: [
         'CM Oposiciones — Web platform for Spanish National Police exam preparation, built with Next.js and Tailwind CSS',
-        'NiteUp — Nightlife mobile app with React Native/Expo, Mapbox (geolocation and interactive maps), Zustand and NativeWind v5',
-        'NiteUp internationalization in 3 languages (ES/CA/EN) and separated build channels (dev/preview/production) with distinct bundles',
         'Desktop applications with Electron for ERP/CRM systems',
       ],
       tech: ['Next.js', 'React Native', 'Expo', 'Tailwind CSS', 'Mapbox', 'Zustand', 'Electron'],
@@ -160,7 +158,6 @@ export const site = {
   },
   projectArchive: [
     { date: '2026', project: 'Personal portfolio (this site)', role: 'Frontend', techStack: 'Astro, TypeScript, Tailwind CSS' },
-    { date: '2025', project: 'NiteUp — Nightlife mobile app', role: 'Mobile full-stack', techStack: 'React Native, Expo, Mapbox, Zustand, NativeWind' },
     { date: '2024', project: 'CM Oposiciones — Exam prep platform', role: 'Full-stack', techStack: 'Next.js, Tailwind CSS' },
     { date: '2024', project: 'ERP/CRM desktop applications', role: 'Frontend', techStack: 'Electron, React' },
     { date: '2024', project: 'Web scraping and automated reporting', role: 'Backend', techStack: 'Node.js, Python, MongoDB' },
